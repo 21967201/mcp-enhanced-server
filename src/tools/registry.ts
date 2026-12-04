@@ -74,11 +74,11 @@ export class ToolRegistry {
   }
 }
 
-function zodToJsonSchema(schema: z.ZodType<unknown>): Record<string, unknown> {
+function zodToJsonSchema(schema: z.core.$ZodType): Record<string, unknown> {
   return zodToJsonSchemaImpl(schema);
 }
 
-function zodToJsonSchemaImpl(schema: z.ZodType<unknown>): Record<string, unknown> {
+function zodToJsonSchemaImpl(schema: z.core.$ZodType): Record<string, unknown> {
   if (schema instanceof z.ZodString) {
     return { type: "string" };
   }
